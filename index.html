@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Light Toggle</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="flex items-center justify-center h-screen transition-colors duration-300">
+
+    <div class="text-center">
+        <h1 class="text-3xl font-bold mb-6">
+            Light Switch Application
+        </h1>
+
+        <button 
+            id="toggleBtn"
+            class="px-6 py-3 bg-blue-600 text-white rounded-lg shadow-md hover:bg-blue-700 transition">
+            Turn Off Lights
+        </button>
+    </div>
+
+    <script>
+        // Get button element
+        const button = document.getElementById("toggleBtn");
+
+        // State variable (true = light is ON, false = light is OFF)
+        let isLightOn = true;
+
+        button.addEventListener("click", function () {
+
+            // Toggle Tailwind classes (JS should NOT write CSS directly)
+            document.body.classList.toggle("bg-slate-900");
+            document.body.classList.toggle("text-white");
+
+            // Update state and button text
+            if (isLightOn) {
+                button.innerText = "Turn On Lights";
+                isLightOn = false;
+            } else {
+                button.innerText = "Turn Off Lights";
+                isLightOn = true;
+            }
+        });
+    </script>
+
+</body>
+</html>
